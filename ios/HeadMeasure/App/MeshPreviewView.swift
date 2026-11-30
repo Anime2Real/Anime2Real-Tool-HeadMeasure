@@ -35,6 +35,7 @@ struct MeshPreviewView: UIViewRepresentable {
         uiView.scene = nil
     }
 
+    @MainActor
     final class Coordinator {
         var mesh: Mesh?
 
