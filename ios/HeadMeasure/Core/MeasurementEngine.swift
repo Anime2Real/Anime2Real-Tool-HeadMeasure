@@ -172,10 +172,14 @@ enum MeasurementEngine {
     }
 
     /// Clusters intersection endpoints within the spec's stitching tolerance.
-    private struct PointGrid {
+    fileprivate struct PointGrid {
         let tolerance: Double
         private(set) var points: [Vector3] = []
         private var buckets: [Cell: [Int]] = [:]
+
+        init(tolerance: Double) {
+            self.tolerance = tolerance
+        }
 
         mutating func index(for point: Vector3) -> Int {
             let cell = cellCoordinate(for: point)
