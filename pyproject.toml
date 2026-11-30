@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anime2real-headmeasure"
+version = "0.1.0"
+description = "Head measurement toolkit for kigurumi head-shell ordering"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Anime2Real", email = "anime2real@163.com" }]
+keywords = ["kigurumi", "anthropometry", "head", "3d", "measurement"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+  "numpy>=1.26",
+  "trimesh>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+
+[project.scripts]
+headmeasure = "headmeasure.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/headmeasure"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

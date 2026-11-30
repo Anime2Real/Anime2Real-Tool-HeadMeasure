@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30T12:30:20Z",
+  "unit": "mm",
+  "coordinate_system": {
+    "x": "subject_left",
+    "y": "up",
+    "z": "forward"
+  },
+  "source": {
+    "mesh": "examples/demo_head.obj",
+    "landmarks": "examples/demo_landmarks.json"
+  },
+  "measurements": {
+    "head_circumference": {
+      "value_mm": 535.0,
+      "method": "plane_section_glabella_opisthocranion",
+      "confidence": 0.9
+    },
+    "head_width": {
+      "value_mm": 150.0,
+      "method": "euryon_landmarks",
+      "confidence": 0.95
+    },
+    "head_height": {
+      "value_mm": 190.0,
+      "method": "vertex_menton_distance",
+      "confidence": 0.9
+    },
+    "eye_height": {
+      "value_mm": 139.2,
+      "method": "pupil_midpoint_menton_distance",
+      "confidence": 0.9
+    },
+    "ipd": {
+      "value_mm": 64.0,
+      "method": "pupil_distance",
+      "confidence": 0.9
+    },
+    "head_depth": {
+      "value_mm": 190.0,
+      "method": "glabella_opisthocranion_distance",
+      "confidence": 0.9
+    }
+  },
+  "warnings": []
+}

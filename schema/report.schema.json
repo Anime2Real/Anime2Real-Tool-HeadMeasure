@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Anime2Real/Anime2Real-Tool-HeadMeasure/schema/report.schema.json",
+  "title": "HeadMeasure report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "unit",
+    "coordinate_system",
+    "source",
+    "measurements",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "unit": { "type": "string", "const": "mm" },
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "string", "const": "subject_left" },
+        "y": { "type": "string", "const": "up" },
+        "z": { "type": "string", "const": "forward" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mesh", "landmarks"],
+      "properties": {
+        "mesh": { "type": "string" },
+        "landmarks": { "type": "string" }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "head_circumference",
+        "head_width",
+        "head_height",
+        "eye_height",
+        "ipd",
+        "head_depth"
+      ],
+      "properties": {
+        "head_circumference": { "$ref": "#/$defs/measurement" },
+        "head_width": { "$ref": "#/$defs/measurement" },
+        "head_height": { "$ref": "#/$defs/measurement" },
+        "eye_height": { "$ref": "#/$defs/measurement" },
+        "ipd": { "$ref": "#/$defs/measurement" },
+        "head_depth": { "$ref": "#/$defs/measurement" }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_mm", "method", "confidence"],
+      "properties": {
+        "value_mm": { "type": "number" },
+        "method": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+Anime2Real-Tool-HeadMeasure
+Copyright (c) 2025-2026 Anime2Real
+https://github.com/Anime2Real/Anime2Real-Tool-HeadMeasure
+
+This project is source-available under the PolyForm Noncommercial License 1.0.0
+(code) and CC BY-NC-SA 4.0 (documentation). It is not OSI open source.
+
+Third-party components:
+
+- NumPy — BSD-3-Clause — https://numpy.org/
+- trimesh — MIT — https://trimesh.org/
+- pytest — MIT — https://pytest.org/
+- Apple ARKit / RealityKit / SwiftUI — Apple SDK terms — https://developer.apple.com/
+- Google GNM (optional future integration, not bundled) — Apache-2.0 — https://github.com/google/GNM
+- MakeHuman base mesh (iOS bundled demo head, cropped and scaled) — CC0 1.0 —
+  https://github.com/makehumancommunity/makehuman
+- chameleon-warp demo head asset (cropping reference, MIT) —
+  https://github.com/iss2g/chameleon-warp
+
+Character IP, voice actor rights, and third-party assets are not covered by the
+project licenses. See ASSETS.md.

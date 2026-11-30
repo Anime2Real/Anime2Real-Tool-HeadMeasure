@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Anime2Real/Anime2Real-Tool-HeadMeasure/schema/landmarks.schema.json",
+  "title": "HeadMeasure landmarks",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "unit", "landmarks"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "unit": {
+      "type": "string",
+      "enum": ["mm", "cm", "m", "in"]
+    },
+    "landmarks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vertex",
+        "menton",
+        "glabella",
+        "opisthocranion",
+        "left_pupil",
+        "right_pupil",
+        "left_tragus",
+        "right_tragus"
+      ],
+      "properties": {
+        "vertex": { "$ref": "#/$defs/point" },
+        "menton": { "$ref": "#/$defs/point" },
+        "glabella": { "$ref": "#/$defs/point" },
+        "opisthocranion": { "$ref": "#/$defs/point" },
+        "left_pupil": { "$ref": "#/$defs/point" },
+        "right_pupil": { "$ref": "#/$defs/point" },
+        "left_tragus": { "$ref": "#/$defs/point" },
+        "right_tragus": { "$ref": "#/$defs/point" },
+        "left_euryon": { "$ref": "#/$defs/point" },
+        "right_euryon": { "$ref": "#/$defs/point" }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}
